@@ -9,12 +9,26 @@ body {
   overflow-x: hidden;
 }
 
-header h1 {
+header h1, .subtitle {
+  text-align: center;
+}
+
+/* Main Title */
+.mainTitle {
+  font-size: 2em;
+  margin: 10px 0 5px;
+  color: #ff00ff; /* neon pink */
+  text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+}
+
+/* Secondary Title */
+header h1:nth-of-type(2) {
   font-size: 3em;
-  margin: 20px 0 5px;
+  margin: 10px 0 5px;
   color: #00eaff;
   text-shadow: 0 0 10px #00eaff,0 0 20px #00eaff,0 0 30px #00eaff;
 }
+
 .subtitle {
   font-size: 1.5em;
   margin-bottom: 20px;
@@ -37,10 +51,7 @@ nav button {
   cursor: pointer;
   text-shadow: 0 0 5px #00eaff;
 }
-nav button:hover {
-  box-shadow: 0 0 30px #00eaff;
-  transform: scale(1.05);
-}
+nav button:hover { box-shadow: 0 0 30px #00eaff; transform: scale(1.05); }
 
 /* Pages */
 .page {
@@ -75,4 +86,4 @@ button {
   text-shadow: 0 0 5px #00eaff;
   cursor: pointer;
 }
-button:hover { box-shadow: 0 0 30px #00eaff; transform: scale(1.05); }
+button:hoaver { box-shadow: 0 0 30px #00eaff; transform: scale(1.05); }
