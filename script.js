@@ -1,89 +1,52 @@
-/* Base */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: white;
-  background: url("https://images.pexels.com/photos/35291222/pexels-photo-35291222.jpeg") no-repeat center center fixed;
-  background-size: cover;
-  overflow-x: hidden;
+// Navigation
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+// Show Home by default
+showPage("home");
+
+// 1. CO₂ Car Calculator
+function calculateCO2(){
+  let eff = Number(document.getElementById("fuelEff").value);
+  let km = Number(document.getElementById("distance").value);
+  if(eff <=0 || km <=0){
+    document.getElementById("co2Result").innerText="Invalid input";
+    return;
+  }
+  let co2PerL = 2.31; // kg CO₂ per liter
+  let litersUsed = km / eff;
+  let totalCO2 = litersUsed * co2PerL;
+  document.getElementById("co2Result").innerText = `Estimated CO₂: ${totalCO2.toFixed(2)} kg/year`;
 }
 
-header h1, .subtitle {
-  text-align: center;
+// 2. Natural Disaster Simulator (enhanced)
+function simulateDisaster(){
+  const type = document.getElementById("disasterType").value;
+  const casualties = Math.floor(Math.random()*5000);
+  const economicLoss = (Math.random()*100).toFixed(2);
+  const affectedPop = (Math.random()*20+1).toFixed(1); // %
+  const infraDamage = (Math.random()*50+10).toFixed(1); // %
+  const currencyImpact = (Math.random()*10-5).toFixed(2); // +/- %
+
+  document.getElementById("disasterResult").innerText =
+    `${type} Impact:
+Estimated casualties: ${casualties}
+Economic loss: $${economicLoss}M
+Affected population: ${affectedPop}%
+Infrastructure damage: ${infraDamage}%
+Currency fluctuation: ${currencyImpact}%`;
 }
 
-/* Main Title */
-.mainTitle {
-  font-size: 2em;
-  margin: 10px 0 5px;
-  color: #ff00ff; /* neon pink */
-  text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+// 3. Currency & Economy
+function convertCurrency(){
+  let amt = Number(document.getElementById("amount").value);
+  let cur = document.getElementById("currencySelect").value;
+  if(amt <= 0){ 
+    document.getElementById("currencyResult").innerText="Invalid amount"; 
+    return; 
+  }
+  let rates = {EUR: 0.91, JPY: 136.2, GBP: 0.77}; // example rates
+  let converted = (amt*rates[cur]).toFixed(2);
+  document.getElementById("currencyResult").innerText = `Converted amount: ${converted} ${cur}`;
 }
-
-/* Secondary Title */
-header h1:nth-of-type(2) {
-  font-size: 3em;
-  margin: 10px 0 5px;
-  color: #00eaff;
-  text-shadow: 0 0 10px #00eaff,0 0 20px #00eaff,0 0 30px #00eaff;
-}
-
-.subtitle {
-  font-size: 1.5em;
-  margin-bottom: 20px;
-  color: #00eaff;
-  text-shadow: 0 0 10px #00eaff;
-}
-
-/* Container */
-.container { max-width: 900px; margin: auto; padding-bottom: 50px; }
-
-/* Navigation */
-nav button {
-  padding: 10px 15px;
-  margin: 5px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(0,255,255,0.2);
-  color: #00eaff;
-  font-weight: bold;
-  cursor: pointer;
-  text-shadow: 0 0 5px #00eaff;
-}
-nav button:hover { box-shadow: 0 0 30px #00eaff; transform: scale(1.05); }
-
-/* Pages */
-.page {
-  display: none;
-  background: rgba(0,0,0,0.6);
-  margin: 20px;
-  padding: 20px;
-  border-radius: 12px;
-  border: 2px solid #00eaff;
-  text-align: left;
-}
-.page h2 { text-align: center; color: #00eaff; }
-
-/* Inputs & Buttons */
-input, select {
-  padding: 6px;
-  margin: 5px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(0,0,0,0.6);
-  color: #00eaff;
-  text-shadow: 0 0 5px #00eaff;
-}
-button {
-  padding: 6px 10px;
-  margin: 5px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(0,255,255,0.2);
-  color: #00eaff;
-  font-weight: bold;
-  text-shadow: 0 0 5px #00eaff;
-  cursor: pointer;
-}
-button:hoaver { box-shadow: 0 0 30px #00eaff; transform: scale(1.05); }
