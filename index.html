@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Science & Simulation Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header / Title -->
+  <header>
+    <h1>🌃 Science & Simulation Hub</h1>
+    <p class="subtitle">Interactive Science Fair Project</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Navigation -->
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('climate')">Climate Info</button>
+      <button onclick="showPage('co2')">CO₂ Car Calculator</button>
+      <button onclick="showPage('disaster')">Natural Disaster Simulator</button>
+      <button onclick="showPage('currency')">Currency & Economy</button>
+    </nav>
+
+    <!-- 1. Home -->
+    <section id="home" class="page">
+      <h2>Welcome!</h2>
+      <p>Explore climate, emissions, natural disasters, and economic impacts through interactive simulations.</p>
+    </section>
+
+    <!-- 2. Climate Info -->
+    <section id="climate" class="page">
+      <h2>🌍 Climate & Environment</h2>
+      <p>The Earth's climate is changing due to human activity. Greenhouse gases like CO₂ trap heat, leading to global warming.</p>
+      <ul>
+        <li>Average global temperature has risen ~1.2°C since pre-industrial times.</li>
+        <li>CO₂ levels are above 420 ppm, the highest in millions of years.</li>
+        <li>Deforestation and fossil fuel use contribute to emissions.</li>
+      </ul>
+      <p>Understanding these factors is key to creating a sustainable future.</p>
+    </section>
+
+    <!-- 3. CO₂ Car Calculator -->
+    <section id="co2" class="page">
+      <h2>🚗 CO₂ Car Calculator</h2>
+      <label>Fuel efficiency (km/L): </label><input id="fuelEff" type="number" placeholder="e.g. 15"><br>
+      <label>Distance per year (km): </label><input id="distance" type="number" placeholder="e.g. 12000"><br>
+      <button onclick="calculateCO2()">Calculate CO₂</button>
+      <p id="co2Result"></p>
+    </section>
+
+    <!-- 4. Natural Disaster Simulator -->
+    <section id="disaster" class="page">
+      <h2>🌋 Natural Disaster Simulator</h2>
+      <label>Select Disaster:</label>
+      <select id="disasterType">
+        <option>Earthquake</option>
+        <option>Volcano</option>
+        <option>Tsunami</option>
+        <option>Hurricane</option>
+        <option>Flood</option>
+      </select>
+      <button onclick="simulateDisaster()">Simulate</button>
+      <p id="disasterResult"></p>
+    </section>
+
+    <!-- 5. Currency & Economy -->
+    <section id="currency" class="page">
+      <h2>💰 Currency & Economic Tracker</h2>
+      <label>Amount (USD):</label>
+      <input id="amount" type="number" placeholder="100"><br>
+      
+      <label>Convert to:</label>
+      <select id="currencySelect">
+        <option value="EUR">Euro (€)</option>
+        <option value="JPY">Yen (¥)</option>
+        <option value="GBP">Pound (£)</option>
+      </select>
+      
+      <button onclick="convertCurrency()">Convert</button>
+      <p id="currencyResult"></p>
+      <p>Simulated economic impact based on natural disasters will also affect conversion trends.</p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
